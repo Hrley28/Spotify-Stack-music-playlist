@@ -1,0 +1,112 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.Stack;
+
+public class SpotifyPlaylistUndo {
+    // 🎵 Playlist data
+    private static ArrayList<String> playlist = new ArrayList<>();
+    private static Stack<ArrayList<String>> undoStack = new Stack<>();
+    private static Stack<ArrayList<String>> redoStack = new Stack<>();
+    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("===== Spotify Playlist Menu =====");
+            System.out.println("1. Add Song");
+            System.out.println("2. Remove Last Song");
+            System.out.println("3. Undo");
+            System.out.println("4. Redo");
+            System.out.println("5. View Playlist");
+            System.out.println("6. Exit");
+            System.out.print( "Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1:
+                    addSong(sc);
+                    break;
+                case 2:
+                    removeLastSong();
+                    break;
+                case 3:
+                    undo();
+                    break;
+                case 4:
+                    redo();
+                    break;
+                case 5:
+                    viewPlaylist();
+                    break;
+                case 6:
+                    System.out.println( "Exiting... Goodbye!");
+                    break;
+                default:
+                    System.out.println( "Invalid choice! Please try again.");
+            }
+        } while (choice != 6);
+
+        sc.close();
+    }
+
+    private static void addSong(Scanner sc) {
+        System.out.print( "Enter song name: ");
+        String song = sc.nextLine();
+        saveStateToUndo();
+        playlist.add(song);
+        redoStack.clear();
+        System.out.println(" " + song + " added to playlist.");
+    }
+
+    private static void removeLastSong() {
+        if (playlist.isEmpty()) {
+            System.out.println( "Playlist is empty. Nothing to remove.");
+            return;
+        }
+        saveStateToUndo();
+        String removedSong = playlist.remove(playlist.size() - 1);
+        redoStack.clear();
+        System.out.println( " " + removedSong + " removed from playlist.");
+    }
+
+    private static void undo() {
+        if (undoStack.isEmpty()) {
+            System.out.println( " Nothing to undo." );
+            return;
+        }
+        redoStack.push(new ArrayList<>(playlist)); 
+        playlist = undoStack.pop();
+        System.out.println( " Undo successful.");
+    }
+
+    private static void redo() {
+        if (redoStack.isEmpty()) {
+            System.out.println( " Nothing to redo.");
+            return;
+        }
+        undoStack.push(new ArrayList<>(playlist));
+        playlist = redoStack.pop();
+        System.out.println( " Redo successful.");
+    }
+
+    private static void viewPlaylist() {
+        if (playlist.isEmpty()) {
+            System.out.println(" Playlist is empty.");
+            return;
+        }
+        System.out.println( "===Current Playlist===");
+        for (int i = 0; i < playlist.size(); i++) {
+            System.out.println((i + 1) + ". " + playlist.get(i));
+        }
+    }
+
+    private static void saveStateToUndo() {
+        undoStack.push(new ArrayList<>(playlist));
+    }
+}
+
+    
+
+    
+
