@@ -3,7 +3,6 @@ import java.util.Scanner;
 import java.util.Stack;
 
 public class SpotifyPlaylistUndo {
-    // 🎵 Playlist data
     private static ArrayList<String> playlist = new ArrayList<>();
     private static Stack<ArrayList<String>> undoStack = new Stack<>();
     private static Stack<ArrayList<String>> redoStack = new Stack<>();
@@ -13,7 +12,7 @@ public class SpotifyPlaylistUndo {
         int choice;
 
         do {
-            System.out.println("===== Spotify Playlist Menu =====");
+            System.out.println("Spotify Playlist Menu");
             System.out.println("1. Add Song");
             System.out.println("2. Remove Last Song");
             System.out.println("3. Undo");
