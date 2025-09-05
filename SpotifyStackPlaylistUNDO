@@ -8,7 +8,7 @@ public class SpotifyPlaylistUndo {
     private static Stack<ArrayList<String>> redoStack = new Stack<>();
     
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
         int choice;
 
         do {
@@ -20,7 +20,7 @@ public class SpotifyPlaylistUndo {
             System.out.println("5. View Playlist");
             System.out.println("6. Exit");
             System.out.print( "Enter choice: ");
-            choice = sc.nextInt();
+            choice = scanner.nextInt();
             sc.nextLine();
             switch (choice) {
                 case 1:
