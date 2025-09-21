@@ -49,7 +49,7 @@ public class SpotifyPlaylistUndo {
         sc.close();
     }
 
-    private static void addSong(Scanner sc) {
+    private static void addSong(Scanner scanner) {
         System.out.print( "Enter song name: ");
         String song = sc.nextLine();
         saveStateToUndo();
